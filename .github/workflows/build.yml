@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o darija.zip
+      - run: sed -i 's/Moroccan Darija in Arabic script/Modern Standard Arabic/' darija/app/src/main/java/ma/darija/screen/ScreenService.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
@@ -14,4 +15,3 @@ jobs:
         working-directory: darija
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: darija/app/build/outputs/apk/debug/app-debug.apk }
-- run: sed -i 's/Moroccan Darija in Arabic script/Modern Standard Arabic/' darija/app/src/main/java/ma/darija/screen/ScreenService.kt
